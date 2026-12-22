@@ -121,6 +121,306 @@
             border: 1px solid rgba(231, 226, 215, 0.85);
             box-shadow: 0 10px 25px -5px rgba(28, 25, 23, 0.05);
         }
+
+        /* Collapsible AI Experiments Drawer — Lowkey Closed, Cosmic Arcade Universe Open */
+        .experiments-shell {
+            position: relative;
+            overflow: hidden;
+            border: 1px dashed #D5CEC0;
+            background-color: rgba(250, 248, 245, 0.8);
+            transition: background 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                        border-color 0.45s ease,
+                        box-shadow 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .experiments-shell:not(.is-open):hover {
+            border-color: rgba(168, 162, 158, 0.8);
+        }
+        .experiments-shell.is-open {
+            border: 1.5px solid rgba(167, 139, 250, 0.65);
+            background:
+                radial-gradient(circle at 12% 18%, rgba(192, 132, 252, 0.28) 0%, transparent 45%),
+                radial-gradient(circle at 88% 22%, rgba(34, 211, 238, 0.25) 0%, transparent 42%),
+                radial-gradient(circle at 52% 95%, rgba(244, 114, 182, 0.22) 0%, transparent 48%),
+                linear-gradient(145deg, #0E091E 0%, #191036 52%, #0C1A2E 100%);
+            box-shadow:
+                0 28px 60px -15px rgba(24, 10, 56, 0.55),
+                0 0 0 1px rgba(196, 181, 253, 0.22) inset,
+                0 0 42px -8px rgba(139, 92, 246, 0.35);
+        }
+
+        /* Starfield layer (only visible when expanded) */
+        .experiments-stars {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0;
+            background-image:
+                radial-gradient(1.5px 1.5px at 8% 22%, rgba(255,255,255,0.75) 50%, transparent 51%),
+                radial-gradient(1px 1px at 22% 68%, rgba(196,181,253,0.85) 50%, transparent 51%),
+                radial-gradient(2px 2px at 36% 15%, rgba(103,232,249,0.75) 50%, transparent 51%),
+                radial-gradient(1px 1px at 54% 44%, rgba(255,255,255,0.65) 50%, transparent 51%),
+                radial-gradient(1.5px 1.5px at 70% 18%, rgba(249,168,212,0.85) 50%, transparent 51%),
+                radial-gradient(1px 1px at 84% 72%, rgba(103,232,249,0.8) 50%, transparent 51%),
+                radial-gradient(2px 2px at 92% 35%, rgba(255,255,255,0.7) 50%, transparent 51%),
+                radial-gradient(1px 1px at 14% 88%, rgba(253,224,71,0.75) 50%, transparent 51%),
+                radial-gradient(1.5px 1.5px at 63% 84%, rgba(196,181,253,0.8) 50%, transparent 51%);
+            transition: opacity 0.6s ease;
+        }
+        .experiments-shell.is-open .experiments-stars {
+            opacity: 1;
+            animation: twinkleDrift 6s ease-in-out infinite alternate;
+        }
+        @keyframes twinkleDrift {
+            0% { opacity: 0.65; transform: translateY(0px); }
+            100% { opacity: 1; transform: translateY(-4px); }
+        }
+
+        /* Header Morph */
+        .experiments-icon-box {
+            background-color: #FFFFFF;
+            border: 1px solid #E7E2D7;
+            color: #78716C;
+            transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .experiments-shell.is-open .experiments-icon-box {
+            background: linear-gradient(135deg, #A855F7 0%, #EC4899 52%, #06B6D4 100%);
+            border-color: rgba(255, 255, 255, 0.35);
+            color: #FFFFFF;
+            transform: rotate(-8deg) scale(1.08);
+            box-shadow: 0 0 22px rgba(168, 85, 247, 0.65);
+        }
+        .experiments-title {
+            color: #292524;
+            transition: all 0.4s ease;
+        }
+        .experiments-shell.is-open .experiments-title {
+            background: linear-gradient(90deg, #F5D0FE 0%, #67E8F9 52%, #FDE68A 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .experiments-pill {
+            background-color: rgba(231, 226, 215, 0.7);
+            color: #57534E;
+            border: 1px solid rgba(213, 206, 192, 0.6);
+            transition: all 0.4s ease;
+        }
+        .experiments-shell.is-open .experiments-pill {
+            background: rgba(168, 85, 247, 0.25);
+            color: #F5D0FE;
+            border-color: rgba(232, 121, 249, 0.55);
+            box-shadow: 0 0 14px rgba(192, 132, 252, 0.35);
+        }
+        .experiments-subtitle {
+            color: #78716C;
+            transition: color 0.4s ease;
+        }
+        .experiments-shell.is-open .experiments-subtitle {
+            color: rgba(226, 232, 240, 0.8);
+        }
+        .experiments-toggle-control {
+            color: #57534E;
+            transition: color 0.4s ease;
+        }
+        .experiments-shell.is-open .experiments-toggle-control {
+            color: #67E8F9;
+        }
+        .experiments-divider {
+            border-top: 1px solid rgba(231, 226, 215, 0.8);
+            transition: border-color 0.45s ease;
+        }
+        .experiments-shell.is-open .experiments-divider {
+            border-top-color: rgba(196, 181, 253, 0.22);
+        }
+        .experiments-intro {
+            color: rgba(226, 232, 240, 0.82);
+        }
+
+        /* Arcade Glass Cards inside the Universe */
+        .exp-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        border-color 0.3s ease,
+                        box-shadow 0.3s ease,
+                        background 0.3s ease;
+        }
+        .exp-card-1:hover {
+            transform: translateY(-5px) rotate(-1deg);
+            background: rgba(168, 85, 247, 0.12);
+            border-color: rgba(232, 121, 249, 0.6);
+            box-shadow: 0 18px 34px -10px rgba(168, 85, 247, 0.45);
+        }
+        .exp-card-2:hover {
+            transform: translateY(-5px) rotate(1deg);
+            background: rgba(34, 211, 238, 0.11);
+            border-color: rgba(103, 232, 249, 0.6);
+            box-shadow: 0 18px 34px -10px rgba(6, 182, 212, 0.42);
+        }
+        .exp-card-3:hover {
+            transform: translateY(-5px) rotate(-0.75deg);
+            background: rgba(251, 191, 36, 0.11);
+            border-color: rgba(253, 224, 71, 0.6);
+            box-shadow: 0 18px 34px -10px rgba(245, 158, 11, 0.42);
+        }
+
+        /* Motivation Spotlight Box below the 3 AI App Cards */
+        .exp-motivation-box {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px dashed rgba(196, 181, 253, 0.25);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+        }
+        .exp-motivation-box[data-accent="fuchsia"] {
+            border-style: solid;
+            border-color: rgba(232, 121, 249, 0.55);
+            background: rgba(168, 85, 247, 0.12);
+            box-shadow: 0 10px 28px -10px rgba(168, 85, 247, 0.45);
+        }
+        .exp-motivation-box[data-accent="cyan"] {
+            border-style: solid;
+            border-color: rgba(103, 232, 249, 0.55);
+            background: rgba(6, 182, 212, 0.12);
+            box-shadow: 0 10px 28px -10px rgba(6, 182, 212, 0.42);
+        }
+        .exp-motivation-box[data-accent="amber"] {
+            border-style: solid;
+            border-color: rgba(253, 224, 71, 0.55);
+            background: rgba(245, 158, 11, 0.12);
+            box-shadow: 0 10px 28px -10px rgba(245, 158, 11, 0.42);
+        }
+        .exp-motivation-content {
+            transition: opacity 0.18s ease, transform 0.18s ease;
+        }
+        .exp-motivation-content.is-swapping {
+            opacity: 0;
+            transform: translateY(3px);
+        }
+
+        /* Horizontal Carousel for AI App Experiments (GPU-accelerated infinite loop) */
+        .exp-carousel-viewport {
+            overflow: hidden;
+            padding: 12px 4px 16px;
+            touch-action: pan-y;
+            overscroll-behavior-x: contain;
+        }
+        .exp-carousel-track {
+            display: flex;
+            gap: 20px;
+            will-change: transform;
+        }
+        .exp-carousel-track > .exp-card {
+            flex: 0 0 auto;
+        }
+        .exp-nav-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(196, 181, 253, 0.3);
+            color: #F5D0FE;
+            transition: all 0.2s ease;
+        }
+        .exp-nav-btn:hover:not(:disabled) {
+            background: rgba(168, 85, 247, 0.28);
+            border-color: rgba(232, 121, 249, 0.7);
+            color: #FFFFFF;
+            box-shadow: 0 0 14px rgba(168, 85, 247, 0.45);
+        }
+        .exp-nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+        .exp-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.22);
+            transition: all 0.25s ease;
+            cursor: pointer;
+            border: none;
+            padding: 0;
+        }
+        .exp-dot:hover {
+            background: rgba(255, 255, 255, 0.45);
+        }
+        .exp-dot.is-active {
+            width: 24px;
+            background: linear-gradient(90deg, #E879F9 0%, #67E8F9 100%);
+            box-shadow: 0 0 10px rgba(103, 232, 249, 0.6);
+        }
+
+        /* Collapse / Expand Grid Animation */
+        .experiments-panel {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .experiments-panel.is-open {
+            grid-template-rows: 1fr;
+        }
+        .experiments-panel-inner {
+            overflow: hidden;
+        }
+        .experiments-chevron {
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .is-open .experiments-chevron {
+            transform: rotate(180deg);
+        }
+
+        /* Playful Neon Launch Buttons */
+        .launch-fun-btn {
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        box-shadow 0.22s ease,
+                        filter 0.22s ease;
+        }
+        .launch-fun-btn-1 {
+            background: linear-gradient(135deg, #A855F7 0%, #EC4899 100%);
+            box-shadow: 0 4px 0 rgba(112, 26, 117, 0.9), 0 0 20px rgba(236, 72, 153, 0.35);
+        }
+        .launch-fun-btn-1:hover {
+            transform: translateY(-3px) scale(1.04) rotate(-1deg);
+            box-shadow: 0 7px 0 rgba(112, 26, 117, 0.9), 0 0 28px rgba(236, 72, 153, 0.65);
+            filter: brightness(1.08);
+        }
+        .launch-fun-btn-2 {
+            background: linear-gradient(135deg, #06B6D4 0%, #10B981 100%);
+            box-shadow: 0 4px 0 rgba(17, 94, 89, 0.95), 0 0 20px rgba(6, 182, 212, 0.35);
+        }
+        .launch-fun-btn-2:hover {
+            transform: translateY(-3px) scale(1.04) rotate(1deg);
+            box-shadow: 0 7px 0 rgba(17, 94, 89, 0.95), 0 0 28px rgba(34, 211, 238, 0.65);
+            filter: brightness(1.08);
+        }
+        .launch-fun-btn-3 {
+            background: linear-gradient(135deg, #F59E0B 0%, #F97316 100%);
+            box-shadow: 0 4px 0 rgba(154, 52, 18, 0.95), 0 0 20px rgba(245, 158, 11, 0.35);
+        }
+        .launch-fun-btn-3:hover {
+            transform: translateY(-3px) scale(1.04) rotate(-1deg);
+            box-shadow: 0 7px 0 rgba(154, 52, 18, 0.95), 0 0 28px rgba(251, 191, 36, 0.65);
+            filter: brightness(1.08);
+        }
+        .launch-fun-btn:active {
+            transform: translateY(1px) scale(0.98);
+        }
+        .launch-fun-btn .launch-icon {
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .launch-fun-btn:hover .launch-icon {
+            transform: translate(3px, -3px) scale(1.15);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .experiments-shell.is-open .experiments-stars {
+                animation: none;
+            }
+        }
     </style>
 </head>
 <body class="warm-canvas min-h-screen text-stone-700">
@@ -465,6 +765,144 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Collapsible Subsection: AI App Experiments -->
+                <div id="ai-experiments" class="experiments-shell mt-12 rounded-2xl">
+                    <!-- Starfield Background Layer (fades in when open) -->
+                    <div class="experiments-stars" aria-hidden="true"></div>
+
+                    <button id="experiments-toggle"
+                            type="button"
+                            aria-expanded="false"
+                            aria-controls="experiments-panel"
+                            class="relative z-10 w-full px-6 py-5 sm:px-8 flex items-center justify-between gap-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 rounded-2xl">
+                        <div class="flex items-center gap-3.5 min-w-0">
+                            <div class="experiments-icon-box w-9 h-9 rounded-xl flex items-center justify-center shrink-0 shadow-sm">
+                                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 class="experiments-title text-base sm:text-lg font-bold tracking-tight">
+                                        AI App Experiments
+                                    </h3>
+                                    <span class="experiments-pill font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full">
+                                        Just for Fun
+                                    </span>
+                                </div>
+                                <p class="experiments-subtitle text-xs sm:text-sm mt-0.5">
+                                    Small side apps built with AI coding tools &mdash; separate from my core CS projects above.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="experiments-toggle-control flex items-center gap-2 shrink-0">
+                            <span id="experiments-toggle-label" class="hidden sm:inline font-mono text-xs font-medium">Show</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 experiments-chevron"></i>
+                        </div>
+                    </button>
+
+                    <div id="experiments-panel" class="experiments-panel relative z-10">
+                        <div class="experiments-panel-inner">
+                            <div class="experiments-divider px-6 pb-8 sm:px-8 sm:pb-10 pt-5">
+                                <p class="experiments-intro text-xs sm:text-sm leading-relaxed mb-5 max-w-3xl">
+                                    These are quick apps I built for fun and personal use using AI coding tools. They&rsquo;re meant to be played with rather than reflect my CS fundamentals&mdash;check out the projects above for work engineered from scratch.
+                                </p>
+
+                                <!-- Carousel Header: Count + Dots + Prev/Next Controls (auto-hidden when all cards fit) -->
+                                <div id="exp-carousel-controls" class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                                    <span id="exp-carousel-count" class="font-mono text-xs text-violet-200/85 bg-white/5 border border-white/10 px-3 py-1 rounded-full">
+                                        1, 2, 3 of 3
+                                    </span>
+                                    <div class="flex items-center gap-3">
+                                        <div id="exp-carousel-dots" class="flex items-center gap-1.5" aria-label="Carousel pages"></div>
+                                        <div class="flex items-center gap-1.5">
+                                            <button id="exp-prev-btn" type="button" aria-label="Previous apps" class="exp-nav-btn w-8 h-8 rounded-full flex items-center justify-center">
+                                                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                                            </button>
+                                            <button id="exp-next-btn" type="button" aria-label="Next apps" class="exp-nav-btn w-8 h-8 rounded-full flex items-center justify-center">
+                                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="exp-carousel-viewport" class="exp-carousel-viewport">
+                                <div id="exp-carousel-track" class="exp-carousel-track">
+                                    <!-- AI App 1: Scrabble Solver -->
+                                    <div class="exp-card exp-card-1 rounded-2xl p-6 flex flex-col justify-between" data-exp-key="scrabble" tabindex="0">
+                                        <div>
+                                            <div class="mb-2.5 flex items-center gap-2.5">
+                                                <span class="w-2.5 h-2.5 rounded-full bg-fuchsia-400 shadow-[0_0_10px_rgba(232,121,249,0.9)]"></span>
+                                                <h4 class="font-bold text-white text-lg tracking-tight">Scrabble Solver</h4>
+                                            </div>
+                                            <p class="text-slate-300/90 text-sm leading-relaxed mb-6">
+                                                Mobile-first web app that uses your phone&rsquo;s rear camera to scan a physical Scrabble board and tile rack, verifies blank tiles on the board, and computes the highest-scoring legal NWL/TWL moves.
+                                            </p>
+                                        </div>
+                                        <div class="pt-4 border-t border-white/10 flex items-center justify-center">
+                                            <a href="https://markfed.io/scrabble-solver/" target="_blank" rel="noopener noreferrer" class="launch-fun-btn launch-fun-btn-1 px-6 py-2.5 rounded-full text-xs font-bold tracking-wide inline-flex items-center gap-2">
+                                                <span>Launch App</span>
+                                                <i data-lucide="rocket" class="w-3.5 h-3.5 launch-icon"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+
+                                    <!-- AI App 2: KnowBall -->
+                                    <div class="exp-card exp-card-2 rounded-2xl p-6 flex flex-col justify-between" data-exp-key="knowball" tabindex="0">
+                                        <div>
+                                            <div class="mb-2.5 flex items-center gap-2.5">
+                                                <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.9)]"></span>
+                                                <h4 class="font-bold text-white text-lg tracking-tight">KnowBall</h4>
+                                            </div>
+                                            <p class="text-slate-300/90 text-sm leading-relaxed mb-6">
+                                                A daily 4&times;4 multi-sport trivia grid unifying the NFL, NBA, MLB, and NHL. Features date-seeded procedural puzzles, cross-sport statistical homonyms, Immaculate Grid rules, a 60,000+ athlete historical database, and a 4-sport &ldquo;Grand Slam&rdquo; rarity bonus.
+                                            </p>
+                                        </div>
+                                        <div class="pt-4 border-t border-white/10 flex items-center justify-center">
+                                            <a href="https://markfed.io/knowBall/" target="_blank" rel="noopener noreferrer" class="launch-fun-btn launch-fun-btn-2 px-6 py-2.5 rounded-full text-xs font-bold tracking-wide inline-flex items-center gap-2">
+                                                <span>Launch App</span>
+                                                <i data-lucide="rocket" class="w-3.5 h-3.5 launch-icon"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+
+                                    <!-- AI App 3: S&P 500 Date Analyzer -->
+                                    <div class="exp-card exp-card-3 rounded-2xl p-6 flex flex-col justify-between" data-exp-key="stocks" tabindex="0">
+                                        <div>
+                                            <div class="mb-2.5 flex items-center gap-2.5">
+                                                <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.9)]"></span>
+                                                <h4 class="font-bold text-white text-lg tracking-tight">S&amp;P 500 Date Analyzer</h4>
+                                            </div>
+                                            <p class="text-slate-300/90 text-sm leading-relaxed mb-6">
+                                                A client-side financial analysis tool that ranks S&amp;P 500 stocks across custom date lists, comparing compounded total 
+                                                return against SPY and testing repeatable event consistency with exact binomial p-values.
+                                            </p>
+                                        </div>
+                                        <div class="pt-4 border-t border-white/10 flex items-center justify-center">
+                                            <a href="https://markfed.io/stocks-on-dates/" target="_blank" rel="noopener noreferrer" class="launch-fun-btn launch-fun-btn-3 px-6 py-2.5 rounded-full text-xs font-bold tracking-wide inline-flex items-center gap-2">
+                                                <span>Launch App</span>
+                                                <i data-lucide="rocket" class="w-3.5 h-3.5 launch-icon"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                </div>
+
+                                <!-- Hover / Tap Motivation Spotlight Box -->
+                                <div id="exp-motivation-box" class="exp-motivation-box mt-5 rounded-2xl px-6 py-4 min-h-[88px] flex items-center" aria-live="polite">
+                                    <div id="exp-motivation-content" class="exp-motivation-content w-full">
+                                        <div class="flex items-center gap-2 mb-1">
+                                            <span id="exp-motivation-dot" class="w-2 h-2 rounded-full bg-violet-300/60 shrink-0"></span>
+                                            <span id="exp-motivation-label" class="font-mono text-[11px] uppercase tracking-wider text-violet-200/75 font-semibold">Behind the Build</span>
+                                        </div>
+                                        <p id="exp-motivation-text" class="text-sm text-slate-300/80 leading-relaxed">
+                                            Hover over any app above to read why I built it.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -497,7 +935,7 @@
                         The medium in which us software engineers approach those problems (code) does not change that. When I build the projects presented below, I approach them in the same way I approach a software project:
                         I identify a problem/task, I create a plan, and I relentlessly work toward a final product I'm proud of. 
                         My physical projects have honed my problem-solving, creative-thinking, prototyping, and debugging, as well as my discipline, ability to pivot, and knack for learning from failure.
-                        These are not computer science skills; they are engineering skills.
+                        These are not computer science skills, they are engineering skills.
                     
                     </p>
                 </div>
@@ -728,6 +1166,411 @@
                     closeIcon.classList.add('hidden');
                 });
             });
+        }
+
+        // 3. Collapsible AI App Experiments Drawer
+        const experimentsContainer = document.getElementById('ai-experiments');
+        const experimentsToggle = document.getElementById('experiments-toggle');
+        const experimentsPanel = document.getElementById('experiments-panel');
+        const experimentsLabel = document.getElementById('experiments-toggle-label');
+
+        if (experimentsContainer && experimentsToggle && experimentsPanel) {
+            experimentsToggle.addEventListener('click', () => {
+                const isOpen = experimentsPanel.classList.toggle('is-open');
+                experimentsContainer.classList.toggle('is-open', isOpen);
+                experimentsToggle.setAttribute('aria-expanded', String(isOpen));
+                if (experimentsLabel) {
+                    experimentsLabel.textContent = isOpen ? 'Hide' : 'Show';
+                }
+            });
+        }
+
+        // 4. AI App Experiments — Motivation Spotlight on Hover / Focus / Tap
+        // Edit the `text` strings below to write your motivation for each app.
+        const expMotivations = {
+            scrabble: {
+                label: 'Why I Built Scrabble Solver',
+                text: 'If you ever watch professional Scrabble, you will know that the plays they make are unlike anything you will find in your home game. Furthermore, every \'Scrabble solver\' I\'ve seen online is really just \'this is the best word you can make with your 7 letters,\' and never takes into account the actual board (a key part of the dynamics of Scrabble). This is a REAL solver that will give you the highest scoring move that you can make.',
+                accent: 'fuchsia',
+                dotClass: 'w-2 h-2 rounded-full bg-fuchsia-400 shadow-[0_0_8px_rgba(232,121,249,0.9)] shrink-0',
+                labelClass: 'font-mono text-[11px] uppercase tracking-wider text-fuchsia-300 font-semibold'
+            },
+            knowball: {
+                label: 'Why I Built KnowBall',
+                text: 'I wanted a catch-all sports game and I thought up some cool ways to combine different sports such as stat homonyms and the Grand Slam Bonus.',
+                accent: 'cyan',
+                dotClass: 'w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.9)] shrink-0',
+                labelClass: 'font-mono text-[11px] uppercase tracking-wider text-cyan-300 font-semibold'
+            },
+            stocks: {
+                label: 'Why I Built S&P 500 Date Analyzer',
+                text: 'My motivation for this program goes back 5 years. I thought to myself that if I could figure out what stock(s) consistently went up around the time of solar eclipses, then since solar eclipses are known in advance, I can just buy those stocks ahead of the next solar eclipse and make a profit.',
+                accent: 'amber',
+                dotClass: 'w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.9)] shrink-0',
+                labelClass: 'font-mono text-[11px] uppercase tracking-wider text-amber-300 font-semibold'
+            }
+        };
+
+        const defaultMotivation = {
+            label: 'Behind the Build',
+            text: 'Hover over any app above to read why I built it.',
+            accent: '',
+            dotClass: 'w-2 h-2 rounded-full bg-violet-300/60 shrink-0',
+            labelClass: 'font-mono text-[11px] uppercase tracking-wider text-violet-200/75 font-semibold'
+        };
+
+        const motivationBox = document.getElementById('exp-motivation-box');
+        const motivationContent = document.getElementById('exp-motivation-content');
+        const motivationDot = document.getElementById('exp-motivation-dot');
+        const motivationLabel = document.getElementById('exp-motivation-label');
+        const motivationText = document.getElementById('exp-motivation-text');
+        let showMotivation = null;
+
+        if (motivationBox && motivationContent && motivationDot && motivationLabel && motivationText) {
+            let swapTimer;
+            let activeKey = null;
+
+            showMotivation = (key) => {
+                if (activeKey === key) return;
+                activeKey = key;
+                const data = expMotivations[key] || defaultMotivation;
+
+                clearTimeout(swapTimer);
+                motivationContent.classList.add('is-swapping');
+
+                if (data.accent) {
+                    motivationBox.setAttribute('data-accent', data.accent);
+                } else {
+                    motivationBox.removeAttribute('data-accent');
+                }
+
+                swapTimer = setTimeout(() => {
+                    motivationDot.className = data.dotClass;
+                    motivationLabel.className = data.labelClass;
+                    motivationLabel.textContent = data.label;
+                    motivationText.textContent = data.text;
+                    motivationContent.classList.remove('is-swapping');
+                }, 110);
+            };
+
+            const bindMotivationCard = (card) => {
+                const key = card.getAttribute('data-exp-key');
+                card.addEventListener('mouseenter', () => showMotivation(key));
+                card.addEventListener('focus', () => showMotivation(key));
+                card.addEventListener('click', (e) => {
+                    if (!e.target.closest('a')) showMotivation(key);
+                });
+                card.addEventListener('mouseleave', () => showMotivation(null));
+                card.addEventListener('blur', () => showMotivation(null));
+            };
+            document.querySelectorAll('[data-exp-key]').forEach(bindMotivationCard);
+        }
+
+        // 5. AI App Experiments — Infinite Wraparound Horizontal Carousel
+        const carouselViewport = document.getElementById('exp-carousel-viewport');
+        const carouselTrack = document.getElementById('exp-carousel-track');
+        const carouselControls = document.getElementById('exp-carousel-controls');
+        const carouselCount = document.getElementById('exp-carousel-count');
+        const carouselDots = document.getElementById('exp-carousel-dots');
+        const prevBtn = document.getElementById('exp-prev-btn');
+        const nextBtn = document.getElementById('exp-next-btn');
+
+        if (carouselViewport && carouselTrack && carouselCount && carouselDots && prevBtn && nextBtn) {
+            const originalCards = Array.from(carouselTrack.querySelectorAll('.exp-card'));
+            const total = originalCards.length;
+            const GAP = 20;
+            let dotButtons = [];
+            let cloneCount = 0;
+            let cardWidth = 300;
+            let step = 320;
+            let cycleWidth = total * step;
+
+            // Virtual scroll state (true modulo wrap — zero boundary lock)
+            let currentOffset = 0;
+            let targetOffset = 0;
+            let velocity = 0;
+            let rafId = null;
+            let isAnimatingTarget = false;
+            let isTouching = false;
+            let touchLastX = 0;
+            let touchVelocity = 0;
+            let snapTimer = null;
+
+            const scheduleSnap = (delay = 140) => {
+                clearTimeout(snapTimer);
+                snapTimer = setTimeout(() => {
+                    if (isTouching || step <= 0) return;
+                    const nearest = Math.round(currentOffset / step) * step;
+                    if (Math.abs(nearest - currentOffset) < 0.5) return;
+                    targetOffset = nearest;
+                    velocity = 0;
+                    isAnimatingTarget = true;
+                    startLoop();
+                }, delay);
+            };
+
+            const mod = (n, m) => ((n % m) + m) % m;
+
+            const getVisibleCount = () => {
+                if (window.innerWidth >= 1024) return 3;
+                if (window.innerWidth >= 640) return 2;
+                return 1;
+            };
+
+            const layoutSizes = () => {
+                const visible = getVisibleCount();
+                const viewportInnerWidth = Math.max(200, carouselViewport.clientWidth - 8);
+                cardWidth = visible === 1
+                    ? viewportInnerWidth * 0.88
+                    : (viewportInnerWidth - GAP * (visible - 1)) / visible;
+                step = cardWidth + GAP;
+                cycleWidth = total * step;
+
+                carouselTrack.querySelectorAll('.exp-card').forEach(card => {
+                    card.style.width = `${cardWidth}px`;
+                });
+            };
+
+            const applyTransform = () => {
+                const wrapped = cycleWidth > 0 ? mod(currentOffset, cycleWidth) : 0;
+                const x = -(cloneCount * step + wrapped);
+                carouselTrack.style.transform = `translate3d(${x}px, 0, 0)`;
+            };
+
+            const buildClones = () => {
+                carouselTrack.querySelectorAll('[data-clone="true"]').forEach(el => el.remove());
+                const visible = getVisibleCount();
+                cloneCount = total > visible ? visible + 1 : 0;
+
+                if (cloneCount === 0) return;
+
+                const makeClone = (card) => {
+                    const clone = card.cloneNode(true);
+                    clone.setAttribute('data-clone', 'true');
+                    clone.setAttribute('aria-hidden', 'true');
+                    clone.removeAttribute('tabindex');
+                    clone.querySelectorAll('a, button').forEach(el => el.setAttribute('tabindex', '-1'));
+                    if (typeof showMotivation === 'function') {
+                        const key = clone.getAttribute('data-exp-key');
+                        clone.addEventListener('mouseenter', () => showMotivation(key));
+                        clone.addEventListener('click', (e) => {
+                            if (!e.target.closest('a')) showMotivation(key);
+                        });
+                        clone.addEventListener('mouseleave', () => showMotivation(null));
+                    }
+                    return clone;
+                };
+
+                const prependFrag = document.createDocumentFragment();
+                for (let i = cloneCount; i > 0; i--) {
+                    const idx = mod(total - i, total);
+                    prependFrag.appendChild(makeClone(originalCards[idx]));
+                }
+                carouselTrack.insertBefore(prependFrag, carouselTrack.firstChild);
+
+                const appendFrag = document.createDocumentFragment();
+                for (let i = 0; i < cloneCount; i++) {
+                    appendFrag.appendChild(makeClone(originalCards[mod(i, total)]));
+                }
+                carouselTrack.appendChild(appendFrag);
+            };
+
+            const buildDots = () => {
+                const visible = getVisibleCount();
+                const pageCount = Math.ceil(total / visible);
+                carouselDots.innerHTML = '';
+                dotButtons = [];
+
+                for (let i = 0; i < pageCount; i++) {
+                    const dot = document.createElement('button');
+                    dot.type = 'button';
+                    dot.className = 'exp-dot';
+                    const realTarget = (i * visible) % total;
+                    dot.setAttribute('aria-label', `Show apps starting at ${realTarget + 1}`);
+                    dot.addEventListener('click', () => {
+                        const curWrapped = mod(currentOffset, cycleWidth);
+                        let delta = realTarget * step - curWrapped;
+                        if (delta > cycleWidth / 2) delta -= cycleWidth;
+                        if (delta < -cycleWidth / 2) delta += cycleWidth;
+                        targetOffset = currentOffset + delta;
+                        velocity = 0;
+                        isAnimatingTarget = true;
+                        startLoop();
+                    });
+                    carouselDots.appendChild(dot);
+                    dotButtons.push({ dot, realTarget, pageIndex: i });
+                }
+            };
+
+            const updateCarouselUI = () => {
+                const visible = Math.min(getVisibleCount(), total);
+                const startIndex = step > 0 ? mod(Math.round(currentOffset / step), total) : 0;
+                const visibleNums = [];
+                for (let i = 0; i < visible; i++) {
+                    visibleNums.push(((startIndex + i) % total) + 1);
+                }
+
+                carouselCount.textContent = `${visibleNums.join(', ')} of ${total}`;
+
+                const needsCarousel = total > visible;
+                if (carouselControls) {
+                    carouselControls.classList.toggle('hidden', !needsCarousel);
+                }
+
+                prevBtn.disabled = !needsCarousel;
+                nextBtn.disabled = !needsCarousel;
+
+                const activePage = Math.floor(startIndex / visible) % Math.max(1, dotButtons.length);
+                dotButtons.forEach(({ dot }, idx) => {
+                    dot.classList.toggle('is-active', idx === activePage);
+                });
+            };
+
+            const startLoop = () => {
+                if (rafId !== null) return;
+                const tick = () => {
+                    let keepGoing = false;
+
+                    if (isAnimatingTarget) {
+                        const diff = targetOffset - currentOffset;
+                        if (Math.abs(diff) < 0.4) {
+                            currentOffset = targetOffset;
+                            isAnimatingTarget = false;
+                        } else {
+                            currentOffset += diff * 0.26;
+                            keepGoing = true;
+                        }
+                    } else if (!isTouching && Math.abs(velocity) > 0.4) {
+                        currentOffset += velocity;
+                        velocity *= 0.9;
+                        keepGoing = true;
+                    } else if (!isTouching && Math.abs(velocity) > 0) {
+                        velocity = 0;
+                        if (step > 0) {
+                            targetOffset = Math.round(currentOffset / step) * step;
+                            isAnimatingTarget = true;
+                            keepGoing = true;
+                        }
+                    } else {
+                        velocity = 0;
+                    }
+
+                    applyTransform();
+                    updateCarouselUI();
+
+                    if (keepGoing) {
+                        rafId = requestAnimationFrame(tick);
+                    } else {
+                        rafId = null;
+                    }
+                };
+                rafId = requestAnimationFrame(tick);
+            };
+
+            // Trackpad / mouse horizontal wheel — pure 1:1 modulo movement, never hits a wall
+            carouselViewport.addEventListener('wheel', (e) => {
+                if (total <= getVisibleCount()) return;
+                const dx = Math.abs(e.deltaX) > Math.abs(e.deltaY)
+                    ? e.deltaX
+                    : (e.shiftKey ? e.deltaY : 0);
+                if (dx === 0) return;
+
+                e.preventDefault();
+                isAnimatingTarget = false;
+                currentOffset += dx * 1.3;
+                targetOffset = currentOffset;
+                velocity = 0;
+                applyTransform();
+                updateCarouselUI();
+                scheduleSnap(65);
+            }, { passive: false });
+
+            // Touch swipe support with smooth momentum
+            carouselViewport.addEventListener('touchstart', (e) => {
+                if (total <= getVisibleCount()) return;
+                clearTimeout(snapTimer);
+                isTouching = true;
+                isAnimatingTarget = false;
+                velocity = 0;
+                touchVelocity = 0;
+                touchLastX = e.touches[0].clientX;
+            }, { passive: true });
+
+            carouselViewport.addEventListener('touchmove', (e) => {
+                if (!isTouching) return;
+                const x = e.touches[0].clientX;
+                const dx = touchLastX - x;
+                touchLastX = x;
+                touchVelocity = dx;
+                currentOffset += dx;
+                targetOffset = currentOffset;
+                applyTransform();
+                updateCarouselUI();
+            }, { passive: true });
+
+            carouselViewport.addEventListener('touchend', () => {
+                if (!isTouching) return;
+                isTouching = false;
+                velocity = touchVelocity;
+                startLoop();
+            }, { passive: true });
+
+            prevBtn.addEventListener('click', () => {
+                const moveBy = step * getVisibleCount();
+                targetOffset = (isAnimatingTarget ? targetOffset : currentOffset) - moveBy;
+                velocity = 0;
+                isAnimatingTarget = true;
+                startLoop();
+            });
+
+            nextBtn.addEventListener('click', () => {
+                const moveBy = step * getVisibleCount();
+                targetOffset = (isAnimatingTarget ? targetOffset : currentOffset) + moveBy;
+                velocity = 0;
+                isAnimatingTarget = true;
+                startLoop();
+            });
+
+            const initCarousel = () => {
+                buildClones();
+                layoutSizes();
+                buildDots();
+                currentOffset = mod(currentOffset, cycleWidth || 1);
+                targetOffset = currentOffset;
+                applyTransform();
+                updateCarouselUI();
+            };
+
+            let lastVisible = getVisibleCount();
+            window.addEventListener('resize', () => {
+                const nextVisible = getVisibleCount();
+                const prevIndex = step > 0 ? mod(currentOffset / step, total) : 0;
+                if (nextVisible !== lastVisible) {
+                    lastVisible = nextVisible;
+                    buildClones();
+                    buildDots();
+                }
+                layoutSizes();
+                currentOffset = prevIndex * step;
+                targetOffset = currentOffset;
+                applyTransform();
+                updateCarouselUI();
+            });
+
+            if (experimentsToggle) {
+                experimentsToggle.addEventListener('click', () => {
+                    requestAnimationFrame(() => {
+                        const prevIndex = step > 0 ? mod(currentOffset / step, total) : 0;
+                        layoutSizes();
+                        currentOffset = prevIndex * step;
+                        targetOffset = currentOffset;
+                        applyTransform();
+                        updateCarouselUI();
+                    });
+                });
+            }
+
+            initCarousel();
         }
     </script>
 </body>
